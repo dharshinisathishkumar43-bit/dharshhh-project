@@ -1,0 +1,828 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Business Ideas</title>
+
+<style>
+:root {
+    --bg: #070b14;
+    --panel: #111d31;
+    --text: #eef4ff;
+    --muted: #9aabc4;
+    --cyan: #56e0e6;
+    --line: rgba(160,190,230,.18);
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: Arial, sans-serif;
+    line-height: 1.6;
+}
+
+.wrap {
+    width: min(1100px, 90%);
+    margin: auto;
+}
+
+nav {
+    min-height: 70px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid var(--line);
+}
+
+.brand {
+    font-size: 22px;
+    font-weight: bold;
+    color: white;
+    text-decoration: none;
+}
+
+.brand span {
+    color: var(--cyan);
+}
+
+.navlinks {
+    display: flex;
+    gap: 25px;
+}
+
+.navlinks a {
+    color: var(--muted);
+    text-decoration: none;
+}
+
+.navlinks a:hover {
+    color: var(--cyan);
+}
+
+.menu {
+    display: none;
+    padding: 8px 12px;
+    background: transparent;
+    color: white;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+}
+
+.hero {
+    padding: 80px 0;
+    display: grid;
+    grid-template-columns: 1.2fr .8fr;
+    gap: 40px;
+    align-items: center;
+}
+
+.eyebrow {
+    color: var(--cyan);
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+h1 {
+    font-size: clamp(40px, 7vw, 75px);
+    line-height: 1.05;
+    margin: 20px 0;
+}
+
+.gradient {
+    color: var(--cyan);
+}
+
+p {
+    color: var(--muted);
+}
+
+.btn {
+    display: inline-block;
+    padding: 12px 20px;
+    margin: 8px 5px 0 0;
+    border-radius: 9px;
+    text-decoration: none;
+    color: white;
+    border: 1px solid var(--line);
+}
+
+.primary {
+    background: var(--cyan);
+    color: #07111d;
+    font-weight: bold;
+}
+
+.hero-card {
+    background: var(--panel);
+    padding: 30px;
+    border-radius: 20px;
+    border: 1px solid var(--line);
+    text-align: center;
+}
+
+.orb {
+    font-size: 100px;
+    color: var(--cyan);
+    padding: 20px;
+}
+
+.metric-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+}
+
+.metric {
+    background: #18263d;
+    padding: 12px;
+    border-radius: 10px;
+}
+
+.metric strong {
+    display: block;
+    font-size: 22px;
+}
+
+.metric small {
+    color: var(--muted);
+}
+
+section {
+    padding: 60px 0;
+}
+
+.section-head {
+    margin-bottom: 25px;
+}
+
+.section-head h2 {
+    font-size: 35px;
+    margin-bottom: 5px;
+}
+
+.kicker {
+    color: var(--cyan);
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    font-size: 13px;
+}
+
+.toolbar {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    flex-wrap: wrap;
+    margin-bottom: 20px;
+}
+
+.search {
+    padding: 12px;
+    width: 300px;
+    max-width: 100%;
+    background: #111d31;
+    color: white;
+    border: 1px solid var(--line);
+    border-radius: 9px;
+}
+
+.filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 25px;
+}
+
+.filter {
+    padding: 9px 15px;
+    border-radius: 25px;
+    border: 1px solid var(--line);
+    background: transparent;
+    color: var(--muted);
+    cursor: pointer;
+}
+
+.filter.active,
+.filter:hover {
+    background: var(--cyan);
+    color: #07111d;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+}
+
+.idea {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    padding: 22px;
+    border-radius: 15px;
+    display: flex;
+    flex-direction: column;
+    min-height: 230px;
+}
+
+.idea:hover {
+    border-color: var(--cyan);
+    transform: translateY(-4px);
+    transition: .2s;
+}
+
+.idea-icon {
+    font-size: 30px;
+}
+
+.tag {
+    color: var(--cyan);
+    font-size: 12px;
+    font-weight: bold;
+    text-transform: uppercase;
+}
+
+.idea h3 {
+    margin-bottom: 5px;
+}
+
+.idea p {
+    font-size: 14px;
+}
+
+.idea-foot {
+    margin-top: auto;
+    font-size: 12px;
+    color: var(--muted);
+}
+
+.idea-link {
+    margin-top: 15px;
+    color: var(--cyan);
+    background: none;
+    border: none;
+    text-align: left;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+.idea[hidden] {
+    display: none;
+}
+
+.result-count {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.empty-state {
+    display: none;
+    text-align: center;
+    padding: 30px;
+    color: var(--muted);
+}
+
+.approach {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 15px;
+}
+
+.step {
+    padding: 20px;
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+}
+
+.step b {
+    color: var(--cyan);
+}
+
+.contact-box {
+    padding: 35px;
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 18px;
+}
+
+footer {
+    padding: 25px 0;
+    border-top: 1px solid var(--line);
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.idea-detail {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,.8);
+    display: none;
+    place-items: center;
+    padding: 20px;
+    z-index: 10;
+}
+
+.idea-detail.open {
+    display: grid;
+}
+
+.detail-panel {
+    width: min(500px, 100%);
+    background: #111d31;
+    padding: 25px;
+    border-radius: 15px;
+    border: 1px solid var(--cyan);
+}
+
+.detail-close {
+    float: right;
+    background: transparent;
+    color: white;
+    border: 1px solid var(--line);
+    padding: 7px 12px;
+    border-radius: 7px;
+    cursor: pointer;
+}
+
+.detail-label {
+    color: var(--cyan);
+    text-transform: uppercase;
+    font-size: 12px;
+}
+
+@media(max-width: 800px) {
+    .hero {
+        grid-template-columns: 1fr;
+    }
+
+    .grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .approach {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media(max-width: 600px) {
+    .menu {
+        display: block;
+    }
+
+    .navlinks {
+        display: none;
+        position: absolute;
+        top: 65px;
+        right: 5%;
+        left: 5%;
+        padding: 20px;
+        background: #111d31;
+        flex-direction: column;
+        z-index: 5;
+    }
+
+    .navlinks.open {
+        display: flex;
+    }
+
+    .grid,
+    .approach {
+        grid-template-columns: 1fr;
+    }
+
+    .hero {
+        padding: 50px 0;
+    }
+
+    .contact-box {
+        padding: 22px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header class="wrap">
+<nav>
+    <a class="brand" href="#home">MY<span>BUSINESS</span>IDEAS</a>
+
+    <button class="menu" id="menuBtn" type="button">Menu</button>
+
+    <div class="navlinks" id="navlinks">
+        <a href="#home">Home</a>
+        <a href="#ideas">Business Ideas</a>
+        <a href="#approach">My Approach</a>
+        <a href="#contact">Contact</a>
+    </div>
+</nav>
+</header>
+
+<main>
+<div class="wrap">
+
+<section class="hero" id="home">
+    <div>
+        <div class="eyebrow">Ideas for a smarter tomorrow</div>
+
+        <h1>
+            Think beyond.<br>
+            <span class="gradient">Build what's next.</span>
+        </h1>
+
+        <p>
+            Welcome to My Business Ideas — a collection of
+            technology-driven business concepts designed to
+            solve real problems, create value and open new opportunities.
+        </p>
+
+        <a class="btn primary" href="#ideas">Explore Business Ideas</a>
+        <a class="btn" href="#approach">My Approach</a>
+    </div>
+
+    <div class="hero-card">
+        <div class="eyebrow">Innovation starts here</div>
+        <div class="orb">✧</div>
+
+        <div class="metric-row">
+            <div class="metric">
+                <strong>15</strong>
+                <small>Ideas</small>
+            </div>
+
+            <div class="metric">
+                <strong>03</strong>
+                <small>Categories</small>
+            </div>
+
+            <div class="metric">
+                <strong>∞</strong>
+                <small>Possibilities</small>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section id="ideas">
+    <div class="section-head">
+        <div class="kicker">Explore possibilities</div>
+        <h2>My Business Ideas</h2>
+        <p>Discover business opportunities in technology, digital services and real-world solutions.</p>
+    </div>
+
+    <div class="toolbar">
+        <input
+            type="text"
+            class="search"
+            id="ideaSearch"
+            placeholder="Search business ideas..."
+        >
+
+        <span class="result-count" id="resultCount"></span>
+    </div>
+
+    <div class="filters">
+        <button class="filter active" data-filter="all">All Ideas</button>
+        <button class="filter" data-filter="software">Software & AI</button>
+        <button class="filter" data-filter="services">Digital Services</button>
+        <button class="filter" data-filter="impact">Real-world Impact</button>
+    </div>
+
+    <div class="grid" id="ideaGrid">
+
+        <article class="idea" data-category="software">
+            <div class="idea-icon">✦</div>
+            <div class="tag">Software & AI</div>
+            <h3>AI-powered Business Assistant</h3>
+            <p>Create an AI tool that helps small businesses manage daily tasks, answer customer questions and organize information.</p>
+            <div class="idea-foot">Artificial Intelligence · Automation</div>
+            <button class="idea-link">Explore details ↗</button>
+        </article>
+
+        <article class="idea" data-category="services">
+            <div class="idea-icon">⌘</div>
+            <div class="tag">Digital Services</div>
+            <h3>Website Development Agency</h3>
+            <p>Design and build fast, mobile-friendly websites for local shops, schools, professionals and growing companies.</p>
+            <div class="idea-foot">Web Design · Development</div>
+            <button class="idea-link">Explore details ↗</button>
+        </article>
+
+        <article class="idea" data-category="software">
+            <div class="idea-icon">▣</div>
+            <div class="tag">Software & AI</div>
+            <h3>Mobile App Development</h3>
+            <p>Build Android and iOS apps that make everyday tasks easier for customers, communities and businesses.</p>
+            <div class="idea-foot">Mobile · User Experience</div>
+            <button class="idea-link">Explore details ↗</button>
+        </article>
+
+        <article class="idea" data-category="services">
+            <div class="idea-icon">◈</div>
+            <div class="tag">Digital Services</div>
+            <h3>Cybersecurity Consultancy</h3>
+            <p>Help small organizations improve security awareness, assess risks and strengthen their digital protection.</p>
+            <div class="idea-foot">Security · Risk Awareness</div>
+            <button class="idea-link">Explore details ↗</button>
+        </article>
+
+        <article class="idea" data-category="software">
+            <div class="idea-icon">☁</div>
+            <div class="tag">Software & AI</div>
+            <h3>Cloud Solutions Provider</h3>
+            <p>Support businesses with cloud migration planning, backups, hosting and infrastructure management.</p>
+            <div class="idea-foot">Cloud · Infrastructure</div>
+            <button class="idea-link">Explore details ↗</button>
+        </article>
+
+        <article class="idea" data-category="services">
+            <div class="idea-icon">◎</div>
+            <div class="tag">Digital Services</div>
+            <h3>Digital Marketing Agency</h3>
+            <p>Help brands reach the right audience through content, search visibility, social media and marketing campaigns.</p>
+            <div class="idea-foot">Brand Growth · Marketing</div>
+            <button class="idea-link">Explore details ↗</button>
+        </article>
+
+        <article class="idea" data-category="software">
+            <div class="idea-icon">▤</div>
+            <div class="tag">Software & AI</div>
+            <h3>E-learning Platform</h3>
+            <p>Offer online lessons, practical projects and skill pathways for learners who want job-ready knowledge.</p>
+            <div class="idea-foot">Education · Online Learning</div>
+            <button class="idea-link">Explore details ↗</button>
+        </article>
+
+        <article class="idea" data-category="software">
+            <div class="idea-icon">⌁</div>
+            <div class="tag">Software & AI</div>
+            <h3>Custom Software Company</h3>
+            <p>Develop billing, inventory, booking and operations software for organizations with specific needs.</p>
+            <div class="idea-foot">Business Software · SaaS</div>
+            <button class="idea-link">Explore details ↗</button>
+        </article>
+
+        <article class="idea" data-category="services">
+            <div class="idea-icon">◇</div>
+            <div class="tag">Digital Services</div>
+            <h3>Niche E-commerce Store</h3>
+            <p>Sell selected products online with a clear audience, dependable service and useful product information.</p>
+            <div class="idea-foot">Retail · Online Commerce</div>
+            <button class="idea-link">Explore details ↗</button>
+        </article>
+
+        <article class="idea" data-category="services">
+            <div class="idea-icon">⌨</div>
+            <div class="tag">Digital Services</div>
+            <h3>IT Skills Training Centre</h3>
+            <p>Teach coding and workplace technology through hands-on workshops, mentoring and practical projects.</p>
+            <div class="idea-foot">Training · Career Skills</div>
+            <button class="idea-link">Explore details ↗</button>
+        </article>
+
+        <article class="idea" data-category="impact">
+            <div class="idea-icon">♧</div>
+            <div class="tag">Real-world Impact</div>
+            <h3>Smart Agriculture Solutions</h3>
+            <p>Use sensors and dashboards to help farmers monitor soil conditions, water use and crop environments.</p>
+            <div class="idea-foot">IoT · Agriculture</div>
+            <button class="idea-link">Explore details ↗</button>
+        </article>
+
+        <article class="idea" data-category="impact">
+            <div class="idea-icon">⌖</div>
+            <div class="tag">Real-world Impact</div>
+            <h3>Local Food Delivery Platform</h3>
+            <p>Connect neighbourhood restaurants with nearby customers through convenient ordering and delivery updates.</p>
+            <div class="idea-foot">Food · Local Commerce</div>
+            <button class="idea-link">Explore details ↗</button>
+        </article>
+
+        <article class="idea" data-category="impact">
+            <div class="idea-icon">♻</div>
+            <div class="tag">Real-world Impact</div>
+            <h3>Waste Management Platform</h3>
+            <p>Connect households and businesses with recycling services and responsible disposal partners.</p>
+            <div class="idea-foot">Sustainability · Community</div>
+            <button class="idea-link">Explore details ↗</button>
+        </article>
+
+        <article class="idea" data-category="software">
+            <div class="idea-icon">⇄</div>
+            <div class="tag">Software & AI</div>
+            <h3>Freelancer Marketplace</h3>
+            <p>Create a platform where professionals can showcase skills and connect with clients.</p>
+            <div class="idea-foot">Talent · Marketplace</div>
+            <button class="idea-link">Explore details ↗</button>
+        </article>
+
+        <article class="idea" data-category="software">
+            <div class="idea-icon">▦</div>
+            <div class="tag">Software & AI</div>
+            <h3>Smart Attendance System</h3>
+            <p>Build a QR- or app-based attendance and reporting system for schools and small teams.</p>
+            <div class="idea-foot">Education · Workplace Tools</div>
+            <button class="idea-link">Explore details ↗</button>
+        </article>
+
+    </div>
+
+    <div class="empty-state" id="emptyState">
+        No matching ideas. Try another keyword or category.
+    </div>
+</section>
+
+<section id="approach">
+    <div class="section-head">
+        <div class="kicker">From concept to action</div>
+        <h2>How I Approach Business</h2>
+        <p>A good idea is only a starting point. A useful business is built by understanding people and testing what works.</p>
+    </div>
+
+    <div class="approach">
+        <div class="step">
+            <b>01 / DISCOVER</b>
+            <h3>Find a Problem</h3>
+            <p>Listen to people and identify a problem worth solving.</p>
+        </div>
+
+        <div class="step">
+            <b>02 / VALIDATE</b>
+            <h3>Test the Demand</h3>
+            <p>Talk to potential customers before investing heavily.</p>
+        </div>
+
+        <div class="step">
+            <b>03 / BUILD</b>
+            <h3>Create a Solution</h3>
+            <p>Develop a simple first version and learn from feedback.</p>
+        </div>
+
+        <div class="step">
+            <b>04 / IMPROVE</b>
+            <h3>Grow with Purpose</h3>
+            <p>Measure results, improve quality and build trust.</p>
+        </div>
+    </div>
+</section>
+
+<section id="contact">
+    <div class="contact-box">
+        <div class="kicker">Let's Connect</div>
+        <h2>Have an Idea Worth Building?</h2>
+        <p>
+            I'm interested in learning, exchanging ideas and exploring
+            technology that solves meaningful problems.
+        </p>
+        <a class="btn primary" href="mailto:hello@example.com">
+            Contact Me ↗
+        </a>
+        <p><small>Replace hello@example.com with your email address.</small></p>
+    </div>
+</section>
+
+</div>
+</main>
+
+<footer class="wrap">
+    <strong>MY BUSINESS IDEAS</strong>
+    <p>Think clearly. Build thoughtfully. Create value.</p>
+    <span>© <span id="year"></span> My Business Ideas</span>
+</footer>
+
+<div class="idea-detail" id="ideaDetail">
+    <div class="detail-panel">
+        <button class="detail-close" id="detailClose">Close ✕</button>
+        <div class="detail-label" id="detailCategory"></div>
+        <h3 id="detailTitle"></h3>
+        <p id="detailDescription"></p>
+        <div id="detailMeta"></div>
+    </div>
+</div>
+
+<script>
+const menuBtn = document.getElementById("menuBtn");
+const nav = document.getElementById("navlinks");
+
+menuBtn.addEventListener("click", function() {
+    nav.classList.toggle("open");
+});
+
+nav.querySelectorAll("a").forEach(function(link) {
+    link.addEventListener("click", function() {
+        nav.classList.remove("open");
+    });
+});
+
+const filterButtons = document.querySelectorAll(".filter");
+const cards = document.querySelectorAll(".idea");
+const searchInput = document.getElementById("ideaSearch");
+const resultCount = document.getElementById("resultCount");
+const emptyState = document.getElementById("emptyState");
+
+let activeFilter = "all";
+
+function updateIdeas() {
+    const query = searchInput.value.trim().toLowerCase();
+    let visible = 0;
+
+    cards.forEach(function(card) {
+        const matchesCategory =
+            activeFilter === "all" ||
+            card.dataset.category === activeFilter;
+
+        const matchesText =
+            card.innerText.toLowerCase().includes(query);
+
+        const show = matchesCategory && matchesText;
+
+        card.hidden = !show;
+
+        if (show) {
+            visible++;
+        }
+    });
+
+    resultCount.textContent =
+        "Showing " + visible + " of " + cards.length + " ideas";
+
+    emptyState.style.display = visible === 0 ? "block" : "none";
+}
+
+filterButtons.forEach(function(button) {
+    button.addEventListener("click", function() {
+        filterButtons.forEach(function(btn) {
+            btn.classList.remove("active");
+        });
+
+        button.classList.add("active");
+        activeFilter = button.dataset.filter;
+
+        updateIdeas();
+    });
+});
+
+searchInput.addEventListener("input", updateIdeas);
+
+const dialog = document.getElementById("ideaDetail");
+
+function closeDialog() {
+    dialog.classList.remove("open");
+}
+
+document.getElementById("detailClose")
+    .addEventListener("click", closeDialog);
+
+dialog.addEventListener("click", function(event) {
+    if (event.target === dialog) {
+        closeDialog();
+    }
+});
+
+document.addEventListener("keydown", function(event) {
+    if (event.key === "Escape") {
+        closeDialog();
+    }
+});
+
+cards.forEach(function(card) {
+    card.querySelector(".idea-link")
+        .addEventListener("click", function() {
+
+        document.getElementById("detailCategory").textContent =
+            card.querySelector(".tag").textContent;
+
+        document.getElementById("detailTitle").textContent =
+            card.querySelector("h3").textContent;
+
+        document.getElementById("detailDescription").textContent =
+            card.querySelector("p").textContent;
+
+        document.getElementById("detailMeta").textContent =
+            "Focus area: " +
+            card.querySelector(".idea-foot").textContent +
+            ". Suggested next step: speak with potential customers and validate the need.";
+
+        dialog.classList.add("open");
+    });
+});
+
+document.getElementById("year").textContent =
+    new Date().getFullYear();
+
+updateIdeas();
+</script>
+
+</body>
+</html>
